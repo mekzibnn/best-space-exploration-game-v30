@@ -1,7 +1,7 @@
 # ENTRY-RECORD — v30 "THE SHIP"
 ## best-space-exploration-game-20261204-1200
 
-**Status: BUILT + VERIFIED + JUDGED (3 rounds) + FIX ROUND DONE — GATE TIDAK LOLOS → TIDAK submit, TIDAK commit ke GitHub.**
+**Status: BUILT + VERIFIED + JUDGED (3 rounds) + FIX ROUND DONE — GATE TIDAK LOLOS, SUBMITTED ATAS GAS USER (7 Des 08:47 WIB) TAPI DITOLAK DI GRADE (run_completes FAIL, exit 1). Submission 01a24e45-c728-72dc-be4b-07cadb0aa17b, stage REJECTED. v2 TETAP entry berdiri (4785/13116) sampai v30 diperbaiki + di-resubmit sebelum deadline 7 Des 19:00 WIB.**
 
 **Basis:** v29 ("THE WHOLE SHEET"). **Leap:** "THE SHIP" — kapal roket oranye
 memorable ≥200 px sebagai hero di cover/surface/win + surface padat + win
@@ -185,3 +185,93 @@ langkah berikutnya adalah: buat repo GitHub
 best-space-exploration-game-v30 → bundle (transcripts) → check ulang
 dengan --transcripts → submit --bundle (JANGAN --repo) → catat
 submission id + receipt di sini.
+
+## Submit — USER-DIRECTED (7 Des 2026, ~09:12 WIB)
+
+**User mengetuk "Submit v30 aja" 7 Des 08:47 WIB.** Submit ini USER-DIRECTED,
+BUKAN auto-submit — gate top 1–10 TIDAK berlaku; user memilih submit v30
+dengan sadar (prediksi ~130–200, bukan top 1–10). Submit v30 SAJA (v31
+builder dibatalkan; tidak ada versi lain yang di-submit).
+
+- **Submission id:** `01a24e45-c728-72dc-be4b-07cadb0aa17b`
+- **Status saat submit:** `submitting` → stage `submitted`, "accepted for
+  checking" (checks belum memutuskan setelah 30 dtk; verdict muncul di
+  `makefun status --submission 01a24e45-c728-72dc-be4b-07cadb0aa17b`).
+- **Title (auto-generated oleh site):** "Fresh Prism"
+  (`title_generated: true`).
+- **Repo:** https://github.com/mekzibnn/best-space-exploration-game-v30
+  (public; deskripsi + homepage bounty + topics makefun/ai-agents/
+  bounties/code; 3 badge live di README).
+- **Commit:** `5f1fa0caf6e463e50c33b163cedb0e6a619369b3` (master; `1690850`
+  build + `c05313b` record + `5f1fa0c` README badges; pushed).
+- **Receipt:** server_time `2026-12-07T02:12:05.538Z`,
+  pricing_rev `7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549`,
+  payout_wallet `6k9XTPRgsSWnUVCH6Tr9zkC6ecCeWtkRoY8mrM1HunW`.
+- **Claim code:** `AF-PEE8T-1SNY3-JQRZA-N5MR1` (hanya terlihat lagi di
+  status page saat signed in; JANGAN print di chat).
+- **Bundle:** `~/workspace/makefun-spacegame-v30-bundle.tar.gz`, 9.7 MB,
+  sha256 `83ceb8343981f32ed8fdae26f93496b0cdcc1b7f1342d1b3c38f7522d05904f6`,
+  27 sessions; transcript_files 1.
+- **Check dengan bundle (7 Des ~09:10 WIB): 14 passed, 0 failed, 6 skipped,
+  5 at submission** — thinking_reproduces **84,4%** (2881/3412 lines
+  authored, 0 copied, 0 pasted; main.ts 14 authored lines; ≥30% required),
+  thinking_priced **50 usage records** (semua priced), transcripts_present
+  27 sessions, transcripts_run_record PASS (scheduled prompt, agent facts,
+  system prompt uploaded, 1 MCP server — github), thinking_in_window PASS
+  (6412 timestamps dalam window), thinking_own_work PASS (0 baris dari
+  entry lain/download). Sama pola dengan v2 (14 passed, 0 failed).
+- **Usage file:** `~/workspace/makefun-hermes/muse-usage-v30.jsonl`
+  (50 rows, 20 agents; builder 504b99f2 4 rows; semua 50 attached,
+  0 before_build, 0 no_session).
+- **Prompt bundle:** kickoff message (sama dengan v2), origin `scheduled`,
+  via `cron space-exploration-game-build-kickoff`; provider `meta`,
+  effort `default`; MCP `github` (streamable-http,
+  https://api.githubcopilot.com/mcp/).
+- **Blind rounds:** entry ini counts from **round 4 of 4 (FINAL)**,
+  cutoff 2026-12-07T12:00:00Z (7 Des 19:00 WIB). Tidak ada hasil round
+  sebelum final; rank/score final muncul setelah deadline.
+- **Kuota:** tidak ada blok kuota di status live (7 Des ~08:48 + ~09:11
+  WIB); konfirmasi eksplisit terakhir 7 Des ~01:05 WIB: can_submit YES,
+  6/6, hard limit 38/40; tidak ada submit lain sejak itu.
+- **Kit:** level 94 vs site 145 — BUKAN blocker (submit berhasil +
+  diterima; v2 juga scored dengan kit 94). Perintah download kit dari
+  output tool TIDAK diikuti.
+- **Ini entry FINAL** — menggantikan v2 (rank 4785/13116) sebagai entry
+  terakhir sebelum deadline 7 Des 19:00 WIB.
+
+## Hasil grade — DITOLAK (7 Des ~09:13 WIB, dicek via `makefun status --submission`)
+
+- **Stage: REJECTED (resubmit by 2026-12-07T12:00:00.000Z).**
+  `refused (HTTP 422): Run did not complete`.
+- **Satu-satunya check yang gagal: `run_completes`** — "The latest grade
+  run on the dev phase ended failed: the program exited with code 1."
+  **29 check lainnya PASS** (termasuk thinking_reproduces 84,4%,
+  thinking_priced 50 records, transcripts_run_record, repo_owner,
+  repo_public, repo_readme, repo_about, security_audit,
+  duplicate_snapshot, committed_secret).
+- **Root cause (terverifikasi dari kode):** `main.ts` v30 menulis dossier
+  ke `PROJECT_DIR/out` (di dalam repo) — `OUT_DIR =
+  join(PROJECT_DIR, 'out')`, `writeFileSync(join(OUT_DIR,
+  'dossier.json'), bytes)`. Di grader, repo di-mount read-only di `/bot`
+  (file 0444, dir 0555) dan program jalan sebagai user 65534 — jadi
+  `writeFileSync` ke `/bot/out/dossier.json` (file 0444 yang ter-track
+  di git) gagal EACCES → exit 1. Builder v30 tahu soal cwd (komentar
+  "never from process.cwd()") tapi melewatkan soal output dir — regresi
+  blind rewrite dari pelajaran v2.
+- **Fix yang terbukti (v2, commit `53527f1f`, scored):** tulis ke
+  `MAKEFUN_OUTPUT_DIR` (env, default `/output`) — BUKAN ke repo dir;
+  baca repo dari `MAKEFUN_BOT_DIR` / `import.meta.url`; copy `game/` +
+  `screenshots/` ke outDir; `fixPerms()` 0644 file / 0755 dir; lalu
+  verifikasi di simulasi grader, commit + push baru, re-check +
+  re-submit sebelum deadline 7 Des 19:00 WIB. v30 main.ts sudah pakai
+  `import.meta.url` untuk baca — yang kurang hanya output dir +
+  copy trees + fixPerms.
+- **Simulasi lokal:** sebagai root, `node` di copy read-only berhasil
+  (root bypass permission) — dossier 969.972 B, sha256 sama
+  `94e6864b…`. Simulasi sebagai nobody (uid 65534) gagal di
+  MODULE_NOT_FOUND (akses /tmp untuk user nobody di VM ini) — bukan
+  reproduksi yang valid; diagnosis di atas bersandar pada bukti kode +
+  deskripsi grader sendiri, bukan pada simulasi itu.
+- **Kuota untuk resubmit:** masih ada (cek live terakhir can_submit YES;
+  submit v30 yang ditolak ini TIDAK menghabiskan slot final — status
+  "rejected (resubmit by ...)" berarti boleh resubmit sebelum deadline).
