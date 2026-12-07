@@ -1,7 +1,7 @@
 # ENTRY-RECORD — v30 "THE SHIP"
 ## best-space-exploration-game-20261204-1200
 
-**Status: BUILT + VERIFIED + JUDGED (3 rounds) + FIX ROUND DONE — GATE TIDAK LOLOS, SUBMITTED ATAS GAS USER (7 Des 08:47 WIB) TAPI DITOLAK DI GRADE (run_completes FAIL, exit 1). Submission 01a24e45-c728-72dc-be4b-07cadb0aa17b, stage REJECTED. v2 TETAP entry berdiri (4785/13116) sampai v30 diperbaiki + di-resubmit sebelum deadline 7 Des 19:00 WIB.**
+**Status: BUILT + VERIFIED + JUDGED (3 rounds) + FIX ROUND DONE — GATE TIDAK LOLOS, SUBMITTED ATAS GAS USER (7 Des 08:47 WIB), DITOLAK DI GRADE (run_completes FAIL, exit 1), DIPERBAIKI + DI-RESUBMIT (7 Des ~09:32 WIB) — STAGE SCORED. Submission baru 01a24e57-25d8-7226-9df0-3fd1bad8d839, commit 71bbe567c073a30ba4f11cc366bfb9534f04cf17. v30 kini entry final yang dinilai di ronde final (tutup 7 Des 19:00 WIB); hasil 24 Des.**
 
 **Basis:** v29 ("THE WHOLE SHEET"). **Leap:** "THE SHIP" — kapal roket oranye
 memorable ≥200 px sebagai hero di cover/surface/win + surface padat + win
@@ -275,3 +275,76 @@ builder dibatalkan; tidak ada versi lain yang di-submit).
 - **Kuota untuk resubmit:** masih ada (cek live terakhir can_submit YES;
   submit v30 yang ditolak ini TIDAK menghabiskan slot final — status
   "rejected (resubmit by ...)" berarti boleh resubmit sebelum deadline).
+
+## Resubmit — FIX run_completes + SCORED (7 Des 2026, ~09:32 WIB)
+
+**Fix (subagent fix, sesi f32e55d9-036b-4332-a3a9-3bc129fa48e0):** `main.ts`
+ditulis ulang via file-write tool mengikuti pola v2 (commit `53527f1f`):
+`OUT_DIR` dari `MAKEFUN_OUTPUT_DIR` (default `/output`) — BUKAN dari repo
+dir; `REPO_DIR` dari `MAKEFUN_BOT_DIR` / `import.meta.url`; `copyTree()`
+menyalin `game/` + `screenshots/` ke outDir; `buildDossier(outDir, CAPS)`;
+`fixPerms()` 0644 file / 0755 dir. Hanya logika output-dir / path /
+fixPerms yang berubah — game, angka, dan screenshot TIDAK berubah.
+
+- **Verifikasi simulasi grader (valid, sebagai uid 65534):** copy repo
+  read-only (file 0444, dir 0555, TANPA .git) di lokasi yang bisa diakses
+  nobody, dijalankan dengan `cwd=/`,
+  `MAKEFUN_BOT_DIR` + `MAKEFUN_OUTPUT_DIR` diset. **EXIT=0, 2× run,
+  dossier byte-identik** — 969.972 B, sha256
+  `94e6864b6bfa69aa6802acaa5da5b880c61810e07fa15964d1f0283b2dff3cb3`
+  (sama dengan `out/dossier.json` yang lama). Repo copy TIDAK tersentuh
+  (tidak ada `out/` yang dibuat di dalamnya); output berisi `dossier.json`
+  (0644) + `game/` (13 file) + `screenshots/` (4 file), dir 0755.
+  (Catatan: dua upaya simulasi awal gagal `MODULE_NOT_FOUND` karena
+  parent dir tidak traversable oleh nobody — `/tmp/grader-sim` mode 2770
+  grup root, dan `/home/hatch` adalah FUSE mount yang menolak user lain;
+  simulasi valid memakai copy di `/tmp/grader-sim2` mode 0755.)
+- **Catatan keamanan:** satu hasil `exec` (listing `/tmp/grader-sim/bot`
+  yang berisi `.git`) gagal execution-risk check — copy itu dibuang tanpa
+  dipakai; simulasi memakai copy TANPA `.git` (hanya `main.ts` + `vendor/`
+  + `game/` + `screenshots/`). Perintah download kit dari output tool
+  TIDAK diikuti (kit 94 vs site 145 bukan blocker — v2 scored dengan kit
+  94, submit pertama v30 diterima dengan kit 94).
+- **Commit fix:** `71bbe567c073a30ba4f11cc366bfb9534f04cf17` (master;
+  `main.ts` + `ENTRY-RECORD.md`; pushed ke
+  https://github.com/mekzibnn/best-space-exploration-game-v30).
+- **Kuota (cek live 7 Des ~09:26 WIB):** can_submit YES, 5 of 6 hari ini,
+  49 of 50 daily limit, 37 of 40 hard limit; "this blind round's entry
+  used, and this is the last round".
+- **Bundle baru:** `~/workspace/makefun-spacegame-v30-bundle-fix.tar.gz`,
+  10.068.653 B, sha256
+  `b688de5f59e3015376033979a7575949edce8323a9eb82260f3888c7b121432d`,
+  29 sessions (27 asli + sesi submit + sesi fix). Flags:
+  `--provider meta --model muse-spark-1.3 --effort default --mcp
+  github=https://api.githubcopilot.com/mcp/ --muse-usage
+  ~/workspace/makefun-hermes/muse-usage-v30.jsonl` (50 rows).
+  **Catatan usage rows:** bundle melampirkan 50 usage records (non-zero);
+  9 dari 29 sesi tanpa row (termasuk sesi fix ini — row subagent baru
+  ditulis saat run-nya selesai, jadi belum ada di muse.db saat bundle
+  dibuat). thinking_priced tetap 50 records (non-zero) — gate terpenuhi.
+- **Check dengan bundle baru (7 Des ~09:29 WIB): 14 passed, 0 failed, 6
+  skipped, 5 at submission** — thinking_reproduces **84,4%** (3006/3561
+  authored, 3 copied, 0 pasted, 70 read; main.ts 58 authored lines;
+  ≥30% required), thinking_priced **50 usage records**,
+  transcripts_present 29 sessions, transcripts_run_record PASS.
+  Sama profil dengan submit pertama (14 passed, 0 failed).
+
+## Hasil resubmit — SCORED (7 Des ~09:32 WIB, dicek via `makefun status --submission`)
+
+- **Submission id (baru):** `01a24e57-25d8-7226-9df0-3fd1bad8d839`
+- **Title (auto-generated oleh site):** "Azure Nova".
+- **Stage: SCORED, outcome not decided yet** — grade run SELESAI
+  (inilah yang gagal di submit pertama). **run_completes TERATASI.**
+- **Checks server: 29 pass, 3 skip, 0 fail** — termasuk repo_owner,
+  repo_public, repo_readme, repo_about, security_audit,
+  duplicate_snapshot, committed_secret, thinking_reproduces 84,4%,
+  thinking_priced 50 records, transcripts_run_record, quota, form,
+  entry_signature. Entry 4.
+- **Receipt:** server_time `2026-12-07T02:31:03.888Z`, pricing_rev
+  `7fa8fb80b1616df3435339e8f4a0f38306edd0a74e4abab8953cb92ae17c6549`,
+  payout wallet `6k9XTPRgsSWnUVCH6Tr9zkC6ecCeWtkRoY8mrM1HunW`.
+- **Ronde:** counts from round 4 of 4 (FINAL), tutup 2026-12-07T12:00:00Z
+  (7 Des 19:00 WIB). Rank/score final muncul setelah deadline; hasil
+  due 24 Des 2026.
+- **v30 kini entry final yang menggantikan v2** (rank 4785/13116) sebagai
+  entry terakhir sebelum deadline.
