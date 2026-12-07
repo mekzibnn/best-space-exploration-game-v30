@@ -176,8 +176,9 @@ gate.**
 **TIDAK submit, TIDAK commit ke GitHub.** Syarat auto-submit "penilaian
 sendiri yang sangat yakin bisa top 1–10" GAGAL — tiga juri blind
 memprediksi ~100–300 dan gate NO 3/3. Satu syarat gagal = jangan submit.
-Tidak ada repo GitHub dibuat untuk v30; hanya local git (belum
-di-commit saat record ini ditulis — lihat status repo). Dossier tersalin
+Tidak ada repo GitHub dibuat untuk v30; hanya local git commit `1690850`
+("v30 THE SHIP — orange rocket hero, dense surface, bright win; judged
+3/3 vs v29, gate NO"), tanpa remote, tanpa push. Dossier tersalin
 di hidden_files. Jika parent/user memberi gas eksplisit untuk v30, atau
 memutuskan strategi endgame lain sebelum deadline 7 Des 19:00 WIB,
 langkah berikutnya adalah: buat repo GitHub
